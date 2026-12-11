@@ -1,5 +1,6 @@
 import { parseArgs } from 'node:util';
 import Bot from 'bsky-rss-bot';
+import * as he from 'he';
 
 const HASHTAGS = '#WebPlatform #WebFeatures #Baseline';
 
@@ -58,8 +59,9 @@ function extractDescription(content) {
   }
 
   const paragraph = content.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] ?? '';
+  const text =  paragraph.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, '`$1`');
 
-  return paragraph.replace(/<code\b[^>]*>([\s\S]*?)<\/code>/gi, '`$1`');
+  return he.decode(text);
 }
 
 function createPostText(heading, item) {
